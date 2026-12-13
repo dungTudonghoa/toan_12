@@ -1,0 +1,212 @@
+% BTVN_B9.tex — De TDMXX15 co ban ve TICH PHAN.
+% Nguon: https://drive.google.com/file/d/1Py6XmVBhP-C8ffWrlQbsHXVeRb_ZQyL3/view
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=15mm,right=15mm,top=14mm,bottom=18mm,footskip=9mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+    \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}}
+\fi
+\usepackage{amsmath,amssymb,fix-cm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{tcolorbox,tabularx,fancyhdr,lastpage,needspace}
+\definecolor{sectionpurple}{RGB}{155,42,143}
+\definecolor{notebackground}{RGB}{229,240,245}
+\definecolor{noteborder}{RGB}{255,55,55}
+\definecolor{grblue}{RGB}{37,77,194}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\fontsize{8.5}{10}\selectfont Biên soạn: \textbf{Nguyễn Anh Dũng}}
+\fancyfoot[R]{\fontsize{8.5}{10}\selectfont Trang \thepage/\pageref{LastPage} -- BTVN B9}
+\newtcolorbox{notebox}{colback=notebackground,colframe=noteborder,
+ boxrule=.65pt,arc=1.5pt,left=5pt,right=5pt,top=2pt,bottom=2pt,
+ before skip=0pt,after skip=0pt}
+\newcommand{\question}[2][TDM31]{%
+  \par\noindent\textbf{\textcolor{sectionpurple}{Câu #2:} \textcolor{noteborder}{[#1]}}\enspace}
+\newcommand{\answerlabel}[1]{\textbf{\textcolor{sectionpurple}{#1.}}}
+\newcommand{\fourchoices}[4]{%
+ \par\nobreak\vspace{1pt}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+ \answerlabel{A} #1 & \answerlabel{B} #2 & \answerlabel{C} #3 & \answerlabel{D} #4
+ \end{tabular*}\par}
+\newcommand{\twochoices}[4]{%
+ \par\nobreak\vspace{1pt}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+ \answerlabel{A} #1 & \answerlabel{B} #2 \\[1pt]
+ \answerlabel{C} #3 & \answerlabel{D} #4
+ \end{tabularx}\par}
+\newcommand{\tfbox}[4]{%
+\begin{notebox}\renewcommand{\arraystretch}{1.65}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{|>{\bfseries\color{sectionpurple}}c|>{\raggedright\arraybackslash}X|c|c|}
+\hline\multicolumn{2}{|c|}{\textbf{\textcolor{sectionpurple}{Mệnh đề}}}&
+\textbf{\textcolor{sectionpurple}{Đ}}&\textbf{\textcolor{sectionpurple}{S}}\\\hline
+ a & \rule[-12pt]{0pt}{38pt}#1 & $\bigcirc$ & $\bigcirc$ \\ \hline
+ b & \rule[-12pt]{0pt}{38pt}#2 & $\bigcirc$ & $\bigcirc$ \\ \hline
+ c & \rule[-12pt]{0pt}{38pt}#3 & $\bigcirc$ & $\bigcirc$ \\ \hline
+ d & \rule[-12pt]{0pt}{38pt}#4 & $\bigcirc$ & $\bigcirc$ \\ \hline
+\end{tabularx}\end{notebox}}
+\newcommand{\shortanswer}{%
+ \par\nobreak\hfill\begin{tikzpicture}[baseline=-.7ex]
+ \node[draw=noteborder,fill=notebackground,line width=.6pt,rounded corners=1pt,
+ minimum width=23mm,minimum height=5mm,inner sep=0pt] {};
+ \end{tikzpicture}\par}
+\newcommand{\examtitle}[2]{%
+ \par\begin{center}\textbf{ĐỀ #1}\\[-1pt]\textbf{#2}\\[-1pt]
+ {\fontsize{10.5}{12}\selectfont\itshape Form đề chuẩn bám sát BGD2026 -- Thời gian làm bài \textbf{90 phút}}\end{center}\vspace{-7pt}}
+\newcommand{\partone}[1]{\par\textbf{Phần I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu #1. Mỗi câu chỉ chọn một phương án.\par}
+\newcommand{\parttwo}[2]{\par\addvspace{2pt}\textbf{Phần II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu #1 đến câu #2, trong mỗi ý a), b), c), d) chọn đúng hoặc sai.\par}
+\newcommand{\partthree}[2]{\par\addvspace{2pt}\textbf{Phần III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu #1 đến câu #2.\par}
+\newcommand{\finishExam}{\par\vspace{3pt}{\centering\textbf{\textcolor{sectionpurple}{--- Hết ---}}\par}}
+% Hinh lap phuong va so do can cau duoc ve bang TikZ theo PDF (TDMXX20).
+% Hinh TikZ doc lap, khong can tai tep hinh ben ngoai.
+\newcommand{\figbox}[1]{%
+\begin{notebox}\centering
+\begin{tikzpicture}[x=.43cm,y=.43cm,>=Stealth,every node/.style={font=\fontsize{10}{11}\selectfont}]
+ #1
+\end{tikzpicture}\end{notebox}}
+\newcommand{\axes}[4]{%
+ \draw[thin,-{Stealth[length=4pt]}] (#1,0)--(#2,0) node[below] {$x$};
+ \draw[thin,-{Stealth[length=4pt]}] (0,#3)--(0,#4) node[right] {$y$};
+ \node[below left] at (0,0) {$O$};}
+\newcommand{\dotat}[2]{\fill (#1,#2) circle (1.3pt);}
+\newcommand{\vguide}[2]{\draw[thin,densely dashed] (#1,0)--(#1,#2);\dotat{#1}{0}\dotat{#1}{#2}}
+
+\newcommand{\cubefig}{%
+\begin{notebox}\centering
+\begin{tikzpicture}[x=.60cm,y=.60cm,line width=.6pt,every node/.style={font=\small}]
+ \coordinate (A) at (1.7,1.4); \coordinate (B) at (0,0);
+ \coordinate (C) at (3.6,0); \coordinate (D) at (5.3,1.4);
+ \coordinate (Ap) at (1.7,4.7); \coordinate (Bp) at (0,3.3);
+ \coordinate (Cp) at (3.6,3.3); \coordinate (Dp) at (5.3,4.7);
+ \draw[densely dashed] (A)--(B) (A)--(D) (A)--(Ap);
+ \draw (B)--(C)--(D)--(Dp)--(Ap)--(Bp)--(B)
+       (Bp)--(Cp)--(Dp) (Cp)--(C);
+ \foreach \p in {A,B,C,D,Ap,Bp,Cp,Dp}{\fill (\p) circle (1.1pt);}
+ \node[right] at (A) {$A$}; \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$}; \node[right] at (D) {$D$};
+ \node[above] at (Ap) {$A'$}; \node[left] at (Bp) {$B'$};
+ \node[right] at (Cp) {$C'$}; \node[above right] at (Dp) {$D'$};
+\end{tikzpicture}\end{notebox}}
+\newcommand{\cranefig}{%
+\begin{notebox}\centering
+\begin{tikzpicture}[x=.60cm,y=.60cm,line join=round,line cap=round,every node/.style={font=\small}]
+ \coordinate (E) at (0,6.15);
+ \coordinate (A) at (-3,3.05); \coordinate (B) at (-1.20,2.20);
+ \coordinate (C) at (2.95,3.00); \coordinate (D) at (1.10,3.85);
+ \coordinate (Ab) at (-3,.20); \coordinate (Bb) at (-1.20,-.65);
+ \coordinate (Cb) at (2.95,.15); \coordinate (Db) at (1.10,1.00);
+ \draw[line width=1.2pt,grblue] (E)--(A) (E)--(B) (E)--(C) (E)--(D);
+ \draw[grblue,line width=.9pt] (A)--(B)--(C)--(D)--cycle;
+ \draw[grblue,line width=.9pt] (A)--(Ab) (B)--(Bb) (C)--(Cb) (D)--(Db);
+ \draw[grblue,line width=.9pt] (Ab)--(Bb)--(Cb)--(Db)--cycle;
+ \draw[very thick,gray!60!black] (-.08,6.85)--(-.08,6.31);
+ \fill[gray!70!black] (E) circle (2.5pt);
+ \draw[thick,gray!60!black] (-.26,6.31) arc[start angle=160,end angle=20,radius=.28];
+ \fill[black!35] (-2.40,-.12)--(1.76,-.12)--(2.20,.35)--(-1.95,.35)--cycle;
+ \fill[grblue!78] (-2.23,.25)--(-1.72,1.05)--(.85,1.05)--(1.72,.38)--(1.60,.10)--(-2.12,.10)--cycle;
+ \fill[grblue!50!black] (-1.38,1.03)--(-.92,1.56)--(.33,1.56)--(.77,1.03)--cycle;
+ \fill[cyan!20] (-1.30,1.08)--(-.87,1.46)--(-.35,1.46)--(-.35,1.08)--cycle;
+ \fill[cyan!20] (-.20,1.08)--(-.20,1.46)--(.29,1.46)--(.65,1.08)--cycle;
+ \draw[black!65,thin] (-.27,.12)--(-.27,1.56);
+ \fill[black!75] (-1.42,.08) circle (.27) (.98,.08) circle (.27);
+ \fill[gray!25] (-1.42,.08) circle (.12) (.98,.08) circle (.12);
+ \foreach \p/\where in {E/above right,A/left,B/below left,C/right,D/right}
+    {\fill (\p) circle (1.2pt);\node[\where] at (\p) {$\p$};}
+\end{tikzpicture}\end{notebox}}
+
+\begin{document}
+\fontsize{11.5}{14}\selectfont
+\examtitle{TDMXX15}{CƠ BẢN VỀ TÍCH PHÂN}
+\partone{12}
+
+\question[TDM21]{1} Biết rằng tích phân $\displaystyle\int_0^a\! dx=5$. Giá trị của số thực $a$ bằng:
+\fourchoices{$-5$.}{$5$.}{$4$.}{$10$.}
+
+\question[TDM21]{2} Giá trị của tích phân $\displaystyle 2026\int_0^2 x^{2025}\,dx$ tương ứng bằng:
+\fourchoices{$2^{2026}$.}{$1$.}{$2^{2025}$.}{không xác định.}
+
+\question[TDM21]{3} Giá trị của tích phân $\displaystyle\int_0^1 2019^{2020x}\,dx$ tương ứng bằng:
+\twochoices{$\dfrac{2019^{2020}}{2020\ln2019}$.}{$\dfrac{2019^{2020}-1}{2020\ln2019}$.}{$\dfrac{2019^{2021}-1}{2020}$.}{$2$.}
+
+\question[TDM21]{4} Tích phân $\displaystyle I=\int_1^{2023}2e^{\ln x}\,dx$ bằng:
+\fourchoices{$4092528$.}{$1$.}{$2e^{2024}$.}{$\dfrac{e^{2024}}{1012}$.}
+
+\question[TDM21]{5} Cho $\displaystyle\int_0^1 f(x)\,dx=2$ và $\displaystyle\int_0^1 g(x)\,dx=3$. Giá trị của $\displaystyle\int_0^1\bigl(2f(x)-3g(x)\bigr)\,dx$ bằng:
+\fourchoices{$-5$.}{$0$.}{$13$.}{$-15$.}
+
+\question[TDM31]{6} Cho biết $\displaystyle\int_0^1 f(x)\,dx=3$; $\displaystyle\int_1^3 f(t)\,dt=2$. Giá trị $\displaystyle\int_0^3 f(u)\,du$ bằng:
+\fourchoices{$6$.}{$1$.}{$-1$.}{$5$.}
+
+\question[TDM31]{7} Cho biết $\displaystyle\int_2^4 f(x)\,dx=3$ và $\displaystyle\int_{-1}^8 f(x)\,dx=13$. Khi đó $\displaystyle\int_{-1}^2 f(x)\,dx+\int_4^8 f(x)\,dx$ bằng:
+\fourchoices{$6$.}{$13/2$.}{$16$.}{$10$.}
+
+\question[TDM31]{8} Cho biết giá trị tích phân $\displaystyle\int_0^1 f(x)\,dx=3$ và $\displaystyle\int_2^5 f(t)\,dt=4$. Khi đó giá trị của biểu thức $\displaystyle\int_1^5 f(x)\,dx-\int_0^2 f(x)\,dx$ sẽ tương ứng bằng:
+\fourchoices{$7$.}{$1$.}{$12$.}{$-1$.}
+
+\question[TDM31]{9} Biết hàm số $F(x)$ là một nguyên hàm của hàm số $f(x)=e^{2x}$. Giá trị của biểu thức $T=F(\ln2)-F(0)$ bằng:
+\fourchoices{$\dfrac32$.}{$1$.}{$\dfrac12$.}{$2\ln2$.}
+
+\question[TDM31]{10} Cho $\displaystyle\int_0^1 f(x)\,dx=2$ và $\displaystyle\int_0^1 g(x)\,dx=-3$. Giá trị $\displaystyle\int_0^1\bigl[f(x)-3g(x)+2x\bigr]dx$ bằng:
+\fourchoices{$6$.}{$8$.}{$11$.}{$12$.}
+
+\question[TDM31]{11} Biết giá trị của tích phân $\displaystyle\int_{2^{2025}}^{2^{2026}}\left(1+\frac{1}{x\ln2}\right)dx=2^a+b$; trong đó $a,b$ là những số nguyên dương và $b<1000$. Giá trị của biểu thức $T=a+b$ bằng:
+\twochoices{$0$.}{$2^{2026}-2^{2025}$.}{$2026$.}{$2025$.}
+
+\question[TDM31]{12} Biết giá trị trung bình của hàm số $f(x)$ liên tục trên đoạn $[a;b]$ là $\displaystyle\frac{1}{b-a}\int_a^b f(x)\,dx$. Hãy tính giá trị trung bình hàm số $f(x)=x^2-2x$ trên đoạn $[1;3]$?
+\fourchoices{$\dfrac13$.}{$1$.}{$\dfrac12$.}{$\dfrac23$.}
+
+\clearpage
+\parttwo{13}{16}
+\question[TDM21]{13} Cho hàm số $y=f(x)$ liên tục trên $K$, với các số thực $a,b,c\in K$. Hỏi trong các mệnh đề dưới đây, mệnh đề nào đúng, mệnh đề nào sai?
+\tfbox{$\displaystyle\int_a^b kf(x)\,dx=k\int_a^b f(x)\,dx$, với mọi số thực $k$.}
+{$\displaystyle\int_b^a f(t)\,dt=-\int_a^b f(x)\,dx$.}
+{$\displaystyle\int_a^a f(x)\,dx=0$.}
+{$\displaystyle\int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx$.}
+
+\question[TDM32]{14} Cho hàm số $y=f(x)=\sqrt{R^2-(x-a)^2}$, có đồ thị $(C)$, với $a$ và $R$ là các số thực dương. Hỏi trong các mệnh đề dưới đây, mệnh đề nào là đúng, mệnh đề nào là sai?
+\tfbox{Đồ thị $(C)$ có dạng một nửa đường tròn có tâm $I(a;0)$ và có bán kính $R$.}
+{Diện tích phần hình phẳng giới hạn bởi $(C)$ và trục hoành bằng $\pi R^2$.}
+{Tích phân $\displaystyle\int_{a-R}^{a+R} f(x)\,dx$ chỉ phụ thuộc vào $R$.}
+{Có tất cả $5$ giá trị nguyên của $R$ để $\displaystyle\int_{a-R}^{a+R} f(x)\,dx\leq 100$.}
+
+\question[TDM32]{15} Biết giá trị trung bình của hàm số $f(x)$ liên tục trên đoạn $[a;b]$ là $\displaystyle\frac{1}{b-a}\int_a^b f(x)\,dx$. Giả sử nhiệt độ (tính theo $^\circ\mathrm C$) tại thời điểm $t$ (giờ) trong khoảng thời gian từ 6 giờ sáng đến 12 giờ trưa ở một địa phương vào một ngày nào đó được mô hình hoá bởi hàm số $T(t)=18+1{,}6(t-6)$, $6\leq t\leq12$. Hỏi trong các mệnh đề dưới đây, mệnh đề nào là đúng, mệnh đề nào là sai?
+\tfbox{Nhiệt độ lúc 6 giờ sáng là $18^\circ\mathrm C$.}
+{Nhiệt độ trung bình từ 6 giờ sáng đến 8 giờ sáng là $21^\circ\mathrm C$.}
+{Nhiệt độ trung bình từ 6 giờ sáng đến 12 giờ trưa là $22{,}8^\circ\mathrm C$.}
+{Nếu chỉ tính trong một giờ, thì nhiệt độ trung bình lớn nhất là $26{,}8^\circ\mathrm C$.}
+
+\clearpage
+\question[TDM32]{16} Cho hàm số $\displaystyle f(x)=\int_0^x g(t)\,dt$, với $g(t)$ là một hàm số liên tục trên $\mathbb R$. Hỏi trong các mệnh đề dưới đây, mệnh đề nào là đúng, mệnh đề nào là sai?
+\tfbox{$f(0)=0$.}
+{$\displaystyle f(2)=2f(1)\Leftrightarrow\int_1^2g(t)\,dt=\int_0^1g(t)\,dt$.}
+{Nếu $g(t)=2t-4$ thì phương trình $f(x)=0$ có hai nghiệm phân biệt.}
+{Nếu $\displaystyle\int_a^b g(t)\,dt=c$ thì giá trị nhỏ nhất của $f(a)f(b)$ là $-\dfrac{c^2}{4}$.}
+
+\partthree{17}{22}
+\question[TDM31]{17} Cho biết giá trị $\displaystyle\int_0^1f(x)\,dx=3$; $\displaystyle\int_0^1g(x)\,dx=-1$; $\displaystyle\int_0^1\bigl(mf(x)+ng(x)\bigr)dx=13$; $\displaystyle\int_0^1\bigl(2mf(x)-ng(x)\bigr)dx=6$. Hãy tính giá trị của biểu thức $T=6m-2n$ (làm tròn đến hàng phần trăm)?
+\shortanswer
+
+\question[TDM32]{18} Cho $\displaystyle\int_a^b f(x)\,dx=6$; $\displaystyle\int_a^b g(x)\,dx=5$; $\displaystyle\int_a^b\bigl(mf(x)+ng(x)\bigr)dx=24$. Với $m,n$ là những số thực. Hãy tính giá trị nhỏ nhất của biểu thức $T=m^2+2n^2$ (làm tròn đến hàng phần mười)?
+\shortanswer
+
+\question[TDM32]{19} Cho $F(x)$ và $G(x)$ là hai nguyên hàm của hàm số $f(x)$ trên $\mathbb R$. Biết rằng $F(0)=G(0)+3=1$ và $F(2)+G(2)=5$. Hãy tính giá trị của biểu thức $\displaystyle\int_0^2 f(x)\,dx$?
+\shortanswer
+
+\question[TDM32]{20} Cho $F(x)$ và $xG(x)$ là hai nguyên hàm của hàm số $f(x)$ trên $\mathbb R$. Biết rằng $F(0)=3$ và $G(3)=7$. Hãy tính giá trị của biểu thức $\displaystyle\int_0^3\bigl[f(x)+2x\bigr]dx$?
+\shortanswer
+
+\question[TDM32]{21} Biết rằng chi phí cho một đơn vị sản phẩm được mô hình hoá bởi hàm số theo thời gian tính theo tháng $c(t)=0{,}006t^2+0{,}04t+10$ USD. Hãy tính chi phí trung bình trên mỗi đơn vị sản phẩm này trong khoảng thời gian $20$ tháng (làm tròn kết quả đến hàng phần mười)?
+\shortanswer
+
+\question[TDM32]{22} Biết rằng số lượng khách đến tham dự một buổi lễ hội theo giờ được thống kê và mô hình hoá toán học theo hàm $s(t)=-30t^2+240t+100$ khách. Hãy tính số lượng khách tham dự trung bình lớn nhất trong khoảng thời gian $2$ giờ của buổi lễ hội này?
+\shortanswer
+\finishExam
+
+% Nguon de: DE TDMXX15_CO BAN VE TICH PHAN_2K7_PB12.pdf (4 trang).
+% Phong cach trinh bay: dung tuong tu BTVN_B8.tex tren Github.
+\end{document}
