@@ -1,0 +1,150 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=15mm,right=15mm,top=14mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,lastpage,xcolor}
+\definecolor{sectionpurple}{RGB}{155,42,143}
+\definecolor{notebackground}{RGB}{229,240,245}
+\definecolor{noteborder}{RGB}{255,55,55}
+\definecolor{graphred}{RGB}{188,55,61}
+\definecolor{graphblue}{RGB}{45,95,200}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\headheight}{15pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\fontsize{8.5}{10}\selectfont Biên soạn lại theo TDMXX17 -- Tư Duy Mở}
+\fancyfoot[R]{\fontsize{8.5}{10}\selectfont Trang \thepage/\pageref{LastPage} -- Bài giảng 10}
+\newtcolorbox{notebox}{colback=notebackground,colframe=noteborder,boxrule=0.8pt,arc=2pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=5pt,after skip=5pt}
+\newcommand{\partheading}[1]{\par\vspace{5pt}\noindent\textbf{\textcolor{sectionpurple}{#1}}\par\vspace{2pt}}
+\newcommand{\example}[2][TDM31]{\par\noindent\textbf{\textcolor{sectionpurple}{Ví dụ #2:} \textcolor{noteborder}{[#1]}}\enspace}
+\newcommand{\giaibox}{\par\noindent\textcolor{graphblue}{\textbf{Giải:}}\par}
+\newcommand{\worklines}[1]{\par\begingroup\color{gray!35}\foreach \i in {1,...,#1}{\par\noindent\rule{\linewidth}{.25pt}\vspace{.36cm}}\endgroup}
+\begin{document}
+\fontsize{12}{14.6}\selectfont
+\begin{center}
+\textbf{BÀI GIẢNG 10}\\[-1pt]
+\textbf{ỨNG DỤNG TÍCH PHÂN TRONG DIỆN TÍCH HÌNH PHẲNG}\\[-2pt]
+{\fontsize{10.5}{12}\selectfont\itshape Biên soạn theo chủ đề TDMXX17 -- Tư Duy Mở}
+\end{center}\vspace{-7pt}
+\partheading{PHẦN I. DIỆN TÍCH GIỚI HẠN BỞI MỘT ĐƯỜNG CONG VÀ TRỤC HOÀNH}
+Diện tích $S$ của hình phẳng giới hạn bởi đồ thị $y=f(x)$, trục hoành và hai đường thẳng $x=a$, $x=b$ ($a<b$), với $f(x)$ liên tục trên $[a;b]$, được tính bởi:
+\[
+\boxed{S=\int_a^b |f(x)|\,dx.}
+\]
+Để tính tích phân chứa dấu giá trị tuyệt đối, xét các nghiệm của $f(x)=0$ trên $[a;b]$, rồi chia khoảng tương ứng.
+
+\begin{notebox}
+\textbf{Nhận xét nâng cao:}\quad
+$\displaystyle\int_a^b |f(x)|\,dx=0\iff f(x)=0,\ \forall x\in[a;b]$
+(với $f$ liên tục).
+\end{notebox}
+
+\begin{notebox}
+\example{01} Hãy tính diện tích của các hình phẳng sau:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item $(H)$ giới hạn bởi đồ thị hàm số $y=f(x)=x+1$, trục $Ox$, $x=2$, $x=4$.
+\item $(G)$ giới hạn bởi đồ thị hàm số $y=f(x)=x^2-4$, trục $Ox$, $x=0$, $x=3$.
+\end{enumerate}
+\end{notebox}
+\giaibox\worklines{8}
+
+\partheading{PHẦN II. DIỆN TÍCH GIỚI HẠN BỞI HAI ĐƯỜNG CONG}
+Diện tích hình phẳng giới hạn bởi đồ thị hai hàm số $y=f(x)$ và $y=g(x)$ và hai đường thẳng $x=a$, $x=b$ ($a<b$), với $f,g$ liên tục trên $[a;b]$, là
+\[
+\boxed{S=\int_a^b |f(x)-g(x)|\,dx.}
+\]
+Ta tìm các giao điểm bằng phương trình $f(x)=g(x)$; xét dấu của $f(x)-g(x)$ trên mỗi khoảng. Nếu $f(x)$ không đổi dấu trên $[a;b]$, ta có
+\[
+\int_a^b |f(x)|\,dx=\left|\int_a^b f(x)\,dx\right|.
+\]
+\begin{notebox}
+\example{01} Hãy tính diện tích các hình phẳng giới hạn bởi đồ thị hai hàm số:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item $y=f(x)=x^2+1$, $y=g(x)=-2x-1$ và hai đường thẳng $x=0$, $x=2$.
+\item $y=f(x)=x^3-4x^2+4x-1$, $y=g(x)=x-1$ và hai đường thẳng $x=0$, $x=2$.
+\end{enumerate}
+\end{notebox}
+\giaibox\worklines{8}
+
+\begin{notebox}
+\example{02} Hãy tính diện tích các hình phẳng sau:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item $(H_1)$ giới hạn bởi đồ thị hai hàm số $y=f(x)=x^2$, $y=g(x)=4x-3$.
+\item $(H_2)$ giới hạn bởi đồ thị hai hàm số $y=f(x)=x^3+5x^2+1$, $y=g(x)=5x^2+x+1$.
+\end{enumerate}
+\end{notebox}
+\giaibox\worklines{7}
+
+\begin{notebox}
+\example{03} Hãy tính diện tích các hình phẳng giới hạn bởi đồ thị hai hàm số:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item $y=f(x)=x^2+x$, $y=g(x)=3x-4$ và đường thẳng $x=1$.
+\item $y=f(x)=x^2-3x+1$, $y=g(x)=2x-5$ và đường thẳng (a) $x=0$; (b) $x=4$.
+\end{enumerate}
+\end{notebox}
+\giaibox\worklines{7}
+
+\begin{notebox}
+\example{04} Hãy tính diện tích hình phẳng giới hạn bởi đồ thị ba hàm số
+$y=f(x)=1+\sqrt{x}$, $y=g(x)=x-1$, $y=h(x)=1$.
+\end{notebox}
+\giaibox\worklines{9}
+
+\partheading{PHẦN III. MỘT SỐ VÍ DỤ NÂNG CAO}
+\begin{notebox}
+\example{01} Cho hình chữ nhật có kích thước các cạnh là $30\,\mathrm m$ và $16\,\mathrm m$.
+Hai điểm $M$ và $N$ lần lượt thuộc hai đường cong $AD$ và $BC$ sao cho $MN$ vuông góc với một cạnh của hình chữ nhật và luôn có độ dài $4\,\mathrm m$.
+Hãy tính diện tích hình phẳng gạch chéo trong hình.
+\begin{center}
+\begin{tikzpicture}[scale=.82,>=Stealth]
+\draw[graphblue,thick] (0,0) rectangle (5.4,5.1);
+\draw[graphred,very thick,domain=0:5.4,samples=120,smooth] plot (\x,{2.30+0.55*sin(65*\x)-.22*sin(130*\x)});
+\draw[graphred,very thick,domain=0:5.4,samples=120,smooth] plot (\x,{1.50+0.55*sin(65*\x)-.22*sin(130*\x)});
+\begin{scope}
+\clip (0,0) rectangle (5.4,5.1);
+\fill[pattern=north east lines,pattern color=black!70] (0,1.50) -- plot[domain=0:5.4,samples=120] (\x,{1.50+0.55*sin(65*\x)-.22*sin(130*\x)}) -- (5.4,{2.30+0.55*sin(65*5.4)-.22*sin(130*5.4)}) -- plot[domain=5.4:0,samples=120] (\x,{2.30+0.55*sin(65*\x)-.22*sin(130*\x)}) --cycle;
+\end{scope}
+\draw[<->] (-.60,0)--(-.60,5.1) node[midway,left] {$30\,\mathrm m$};
+\draw[<->] (0,-.45)--(5.4,-.45) node[midway,below] {$16\,\mathrm m$};
+\node[left] at (0,2.3) {$A$};\node[left] at (0,1.5) {$B$};
+\node[right] at (5.4,2.3) {$D$};\node[right] at (5.4,1.5) {$C$};
+\draw[<->] (5.9,1.5)--(5.9,2.3) node[midway,right] {$4\,\mathrm m$};
+\end{tikzpicture}
+\end{center}
+\end{notebox}
+\giaibox\worklines{5}
+
+\begin{notebox}
+\example[TDM32]{02} Cho đồ thị hàm số $y=f(x)$ như hình vẽ. Hãy so sánh $A,B,C$, biết
+$\displaystyle A=\int_a^b f(x)\,dx,\quad B=\int_a^c f(x)\,dx,\quad C=\int_a^d f(x)\,dx$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.1cm,y=.75cm]
+\draw[->] (-.4,0)--(8.4,0) node[right] {$Ox$};
+\draw[graphred,very thick,smooth] plot coordinates {(.6,-.5) (1,0) (1.6,1.6) (2.2,2.5) (2.9,1.3) (3.6,0) (4.1,-.55) (4.6,0) (5.25,1.55) (5.8,1) (6.15,0) (6.55,-.7)};
+\foreach \x/\n in {1/a,3.6/b,4.6/c,6.15/d}{\fill(\x,0) circle (2pt);\node[below] at (\x,0) {$\n$};}
+\node at (6.25,1.55) {$f(x)$};
+\end{tikzpicture}
+\end{center}
+\end{notebox}
+\giaibox\worklines{5}
+
+\begin{notebox}
+\example[TDM32]{03} Cho đồ thị hàm số $y=f'(x)$ như hình vẽ. Hãy đếm số nghiệm thực của phương trình $f(x)=f(a)$ trên đoạn $[a;c]$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.2cm,y=.8cm]
+\draw[->] (-.2,0)--(7.2,0) node[right] {$Ox$};
+\draw[graphred,very thick,smooth] plot coordinates {(.55,-.7) (1.05,0) (1.65,1.05) (2.25,1.55) (2.9,.8) (3.45,0) (4,-.6) (4.5,-.7) (5,0) (5.55,1.2)};
+\foreach \x/\n in {1.05/a,3.45/b,5/c}{\fill(\x,0) circle (2pt);\node[below] at (\x,0) {$\n$};}
+\node at (5.9,1.5) {$f'(x)$};
+\end{tikzpicture}
+\end{center}
+\end{notebox}
+\giaibox\worklines{7}
+\begin{center}\textbf{\textcolor{sectionpurple}{--- Hết ---}}\end{center}
+\end{document}
