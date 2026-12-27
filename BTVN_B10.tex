@@ -1,0 +1,233 @@
+% BTVN_B8.tex — de TDMXX21, co ban ve khong gian Oxyz (PB12).
+% Theo phong cach BTVN_B6.tex; hinh TikZ, khong can tep anh ngoai.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=15mm,right=15mm,top=14mm,bottom=18mm,footskip=9mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+    \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}}
+\fi
+\usepackage{amsmath,amssymb,fix-cm,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{tcolorbox,tabularx,fancyhdr,lastpage,needspace}
+\definecolor{sectionpurple}{RGB}{155,42,143}
+\definecolor{notebackground}{RGB}{229,240,245}
+\definecolor{noteborder}{RGB}{255,55,55}
+\definecolor{grblue}{RGB}{37,77,194}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\fontsize{8.5}{10}\selectfont Biên soạn: \textbf{Nguyễn Anh Dũng}}
+\fancyfoot[R]{\fontsize{8.5}{10}\selectfont Trang \thepage/\pageref{LastPage} -- BTVN B10}
+\newtcolorbox{notebox}{colback=notebackground,colframe=noteborder,
+ boxrule=.65pt,arc=1.5pt,left=5pt,right=5pt,top=2pt,bottom=2pt,
+ before skip=0pt,after skip=0pt}
+\newcommand{\question}[2][TDM31]{%
+  \par\noindent\textbf{\textcolor{sectionpurple}{Câu #2:} \textcolor{noteborder}{[#1]}}\enspace}
+\newcommand{\answerlabel}[1]{\textbf{\textcolor{sectionpurple}{#1.}}}
+\newcommand{\fourchoices}[4]{%
+ \par\nobreak\vspace{1pt}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+ \answerlabel{A} #1 & \answerlabel{B} #2 & \answerlabel{C} #3 & \answerlabel{D} #4
+ \end{tabular*}\par}
+\newcommand{\twochoices}[4]{%
+ \par\nobreak\vspace{1pt}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+ \answerlabel{A} #1 & \answerlabel{B} #2 \\[1pt]
+ \answerlabel{C} #3 & \answerlabel{D} #4
+ \end{tabularx}\par}
+\newcommand{\tfbox}[4]{%
+\begin{notebox}\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{|>{\bfseries\color{sectionpurple}}c|>{\raggedright\arraybackslash}X|c|c|}
+\hline\multicolumn{2}{|c|}{\textbf{\textcolor{sectionpurple}{Mệnh đề}}}&
+\textbf{\textcolor{sectionpurple}{Đ}}&\textbf{\textcolor{sectionpurple}{S}}\\\hline
+ a & #1 & $\bigcirc$ & $\bigcirc$ \\ \hline
+ b & #2 & $\bigcirc$ & $\bigcirc$ \\ \hline
+ c & #3 & $\bigcirc$ & $\bigcirc$ \\ \hline
+ d & #4 & $\bigcirc$ & $\bigcirc$ \\ \hline
+\end{tabularx}\end{notebox}}
+\newcommand{\shortanswer}{%
+ \par\nobreak\hfill\begin{tikzpicture}[baseline=-.7ex]
+ \node[draw=noteborder,fill=notebackground,line width=.6pt,rounded corners=1pt,
+ minimum width=23mm,minimum height=5mm,inner sep=0pt] {};
+ \end{tikzpicture}\par}
+\newcommand{\examtitle}[2]{%
+ \par\begin{center}\textbf{ĐỀ #1}\\[-1pt]\textbf{#2}\\[-1pt]
+ {\fontsize{10.5}{12}\selectfont\itshape Form đề chuẩn bám sát BGD2026 -- Thời gian làm bài \textbf{90 phút}}\end{center}\vspace{-7pt}}
+\newcommand{\partone}[1]{\par\textbf{Phần I. Câu trắc nghiệm nhiều phương án lựa chọn.} Thí sinh trả lời từ câu 1 đến câu #1. Mỗi câu chỉ chọn một phương án.\par}
+\newcommand{\parttwo}[2]{\par\addvspace{2pt}\textbf{Phần II. Câu trắc nghiệm đúng sai.} Thí sinh trả lời từ câu #1 đến câu #2, trong mỗi ý a), b), c), d) chọn đúng hoặc sai.\par}
+\newcommand{\partthree}[2]{\par\addvspace{2pt}\textbf{Phần III. Câu trắc nghiệm trả lời ngắn.} Thí sinh trả lời từ câu #1 đến câu #2.\par}
+\newcommand{\finishExam}{\par\vspace{3pt}{\centering\textbf{\textcolor{sectionpurple}{--- Hết ---}}\par}}
+% Hinh lap phuong va so do can cau duoc ve bang TikZ theo PDF (TDMXX20).
+% Hinh TikZ doc lap, khong can tai tep hinh ben ngoai.
+\newcommand{\figbox}[1]{%
+\begin{notebox}\centering
+\begin{tikzpicture}[x=.43cm,y=.43cm,>=Stealth,every node/.style={font=\fontsize{10}{11}\selectfont}]
+ #1
+\end{tikzpicture}\end{notebox}}
+\newcommand{\axes}[4]{%
+ \draw[thin,-{Stealth[length=4pt]}] (#1,0)--(#2,0) node[below] {$x$};
+ \draw[thin,-{Stealth[length=4pt]}] (0,#3)--(0,#4) node[right] {$y$};
+ \node[below left] at (0,0) {$O$};}
+\newcommand{\dotat}[2]{\fill (#1,#2) circle (1.3pt);}
+\newcommand{\vguide}[2]{\draw[thin,densely dashed] (#1,0)--(#1,#2);\dotat{#1}{0}\dotat{#1}{#2}}
+
+\newcommand{\cubefig}{%
+\begin{notebox}\centering
+\begin{tikzpicture}[x=.60cm,y=.60cm,line width=.6pt,every node/.style={font=\small}]
+ \coordinate (A) at (1.7,1.4); \coordinate (B) at (0,0);
+ \coordinate (C) at (3.6,0); \coordinate (D) at (5.3,1.4);
+ \coordinate (Ap) at (1.7,4.7); \coordinate (Bp) at (0,3.3);
+ \coordinate (Cp) at (3.6,3.3); \coordinate (Dp) at (5.3,4.7);
+ \draw[densely dashed] (A)--(B) (A)--(D) (A)--(Ap);
+ \draw (B)--(C)--(D)--(Dp)--(Ap)--(Bp)--(B)
+       (Bp)--(Cp)--(Dp) (Cp)--(C);
+ \foreach \p in {A,B,C,D,Ap,Bp,Cp,Dp}{\fill (\p) circle (1.1pt);}
+ \node[right] at (A) {$A$}; \node[below left] at (B) {$B$};
+ \node[below right] at (C) {$C$}; \node[right] at (D) {$D$};
+ \node[above] at (Ap) {$A'$}; \node[left] at (Bp) {$B'$};
+ \node[right] at (Cp) {$C'$}; \node[above right] at (Dp) {$D'$};
+\end{tikzpicture}\end{notebox}}
+\newcommand{\cranefig}{%
+\begin{notebox}\centering
+\begin{tikzpicture}[x=.60cm,y=.60cm,line join=round,line cap=round,every node/.style={font=\small}]
+ \coordinate (E) at (0,6.15);
+ \coordinate (A) at (-3,3.05); \coordinate (B) at (-1.20,2.20);
+ \coordinate (C) at (2.95,3.00); \coordinate (D) at (1.10,3.85);
+ \coordinate (Ab) at (-3,.20); \coordinate (Bb) at (-1.20,-.65);
+ \coordinate (Cb) at (2.95,.15); \coordinate (Db) at (1.10,1.00);
+ \draw[line width=1.2pt,grblue] (E)--(A) (E)--(B) (E)--(C) (E)--(D);
+ \draw[grblue,line width=.9pt] (A)--(B)--(C)--(D)--cycle;
+ \draw[grblue,line width=.9pt] (A)--(Ab) (B)--(Bb) (C)--(Cb) (D)--(Db);
+ \draw[grblue,line width=.9pt] (Ab)--(Bb)--(Cb)--(Db)--cycle;
+ \draw[very thick,gray!60!black] (-.08,6.85)--(-.08,6.31);
+ \fill[gray!70!black] (E) circle (2.5pt);
+ \draw[thick,gray!60!black] (-.26,6.31) arc[start angle=160,end angle=20,radius=.28];
+ \fill[black!35] (-2.40,-.12)--(1.76,-.12)--(2.20,.35)--(-1.95,.35)--cycle;
+ \fill[grblue!78] (-2.23,.25)--(-1.72,1.05)--(.85,1.05)--(1.72,.38)--(1.60,.10)--(-2.12,.10)--cycle;
+ \fill[grblue!50!black] (-1.38,1.03)--(-.92,1.56)--(.33,1.56)--(.77,1.03)--cycle;
+ \fill[cyan!20] (-1.30,1.08)--(-.87,1.46)--(-.35,1.46)--(-.35,1.08)--cycle;
+ \fill[cyan!20] (-.20,1.08)--(-.20,1.46)--(.29,1.46)--(.65,1.08)--cycle;
+ \draw[black!65,thin] (-.27,.12)--(-.27,1.56);
+ \fill[black!75] (-1.42,.08) circle (.27) (.98,.08) circle (.27);
+ \fill[gray!25] (-1.42,.08) circle (.12) (.98,.08) circle (.12);
+ \foreach \p/\where in {E/above right,A/left,B/below left,C/right,D/right}
+    {\fill (\p) circle (1.2pt);\node[\where] at (\p) {$\p$};}
+\end{tikzpicture}\end{notebox}}
+
+
+\graphicspath{{images/BTVN_B10/}}
+\newcommand{\sourcefig}[2][.65]{\par\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}}
+
+\begin{document}
+\fontsize{11.5}{14}\selectfont
+\examtitle{TDMXX17}{ỨNG DỤNG TÍCH PHÂN TRONG DIỆN TÍCH HÌNH PHẲNG}
+\partone{12}
+\question[TDM21]{1} Cho hình phẳng $(H)$ giới hạn bởi các đường $y=f(x)$, $y=0$, $x=a$, $x=b$ với $a<b$. Công thức tính diện tích hình phẳng $(H)$ là:
+\fourchoices{$S=\displaystyle\int_a^b |f(x)|\,dx$.}{$S=\displaystyle\int_a^b f(x)\,dx$.}{$S=\displaystyle\left|\int_a^b f(x)\,dx\right|$.}{$S=-\displaystyle\int_a^b f(x)\,dx$.}
+
+\question[TDM21]{2} Cho hình phẳng $(H)$ giới hạn bởi các đường $y=f(x)$ và $y=g(x)$ có đồ thị biểu diễn như hình vẽ bên dưới. Diện tích hình phẳng giới hạn bởi hình $(H)$ được tính là:
+\sourcefig[.62]{q02}
+\twochoices{$S=\displaystyle\int_a^b(f(x)-g(x))\,dx+\int_b^c(f(x)+g(x))\,dx$.}
+{$S=\displaystyle\int_a^b(f(x)-g(x))\,dx+\int_b^c(g(x)-f(x))\,dx$.}
+{$S=\displaystyle\int_a^b(f(x)-g(x))\,dx-\int_b^c(g(x)-f(x))\,dx$.}
+{$S=\displaystyle\int_a^c(f(x)-g(x))\,dx$.}
+
+\question[TDM21]{3} Cho hình phẳng $(H)$ giới hạn bởi các đường $y=f(x)$, $y=g(x)$, $y=h(x)$ có đồ thị biểu diễn như hình vẽ. Diện tích hình phẳng giới hạn bởi hình $(H)$ tính theo công thức:
+\sourcefig[.58]{q03}
+\twochoices{$S=\displaystyle\int_1^4(f(x)-h(x))\,dx+\int_4^7(h(x)-g(x))\,dx$.}
+{$S=\displaystyle\int_1^4(f(x)-g(x))\,dx+\int_4^7(g(x)-h(x))\,dx$.}
+{$S=\displaystyle\int_1^4(f(x)-h(x))\,dx+\int_4^7(g(x)-h(x))\,dx$.}
+{$S=\displaystyle\int_1^4(h(x)-g(x))\,dx+\int_4^7(f(x)-g(x))\,dx$.}
+
+\question[TDM31]{4} Cho hình phẳng $(H)$ được tô đậm như hình vẽ. Hãy tính diện tích hình phẳng giới hạn bởi hình $(H)$?
+\sourcefig[.49]{q04}
+\fourchoices{$e^3-e-2$.}{$e^3-e-5$.}{$e^3+e-4$.}{$e^3-e-4$.}
+
+\question[TDM31]{5} Cho hình phẳng $(H)$ giới hạn bởi các đường $y=f(x)=x^2-2x$, $y=g(x)=2x-3$. Diện tích hình phẳng giới hạn bởi hình $(H)$ bằng:
+\fourchoices{$4$.}{$\dfrac23$.}{$\dfrac43$.}{$\dfrac83$.}
+
+\question[TDM31]{6} Cho hình phẳng $(H)$ giới hạn bởi các đường $y=f(x)=3x^2+x$, $y=g(x)=x+6$, $x=1$, $x=4$. Diện tích hình phẳng giới hạn bởi hình $(H)$ bằng:
+\fourchoices{$40+3\sqrt3$.}{$50-3\sqrt2$.}{$\dfrac{93}{2}$.}{$35+8\sqrt2$.}
+
+\question[TDM31]{7} Cho hình phẳng $(H)$ giới hạn bởi các đường $y=f(x)=3x-1$, $y=g(x)=x+5$, $x=1$. Diện tích hình phẳng giới hạn bởi hình $(H)$ bằng:
+\fourchoices{$2$.}{$12$.}{$6$.}{$4$.}
+
+\question[TDM31]{8} Cho hình phẳng $(H)$ giới hạn bởi các đường $y=f(x)=\cos x$, $y=g(x)=\dfrac{8\sqrt2}{\pi^2}x^2$. Diện tích hình phẳng giới hạn bởi hình $(H)$ tương ứng bằng:
+\fourchoices{$\sqrt2-\dfrac{\pi\sqrt2}{12}$.}{$\sqrt3+\dfrac\pi2$.}{$\sqrt2+\dfrac{\pi\sqrt2}{8}$.}{$2\sqrt2-1$.}
+
+\question[TDM32]{9} Cho hàm số $y=f(x)$ có đồ thị được biểu diễn như hình vẽ. Ta đặt $A=\displaystyle\int_a^b f(x)\,dx$, $B=\displaystyle\int_a^c f(x)\,dx$, $C=\displaystyle\int_a^d f(x)\,dx$. Chiều sắp xếp đúng tương ứng là:
+\sourcefig[.64]{q09}
+\fourchoices{$A>B>C$.}{$C>A>B$.}{$A>C>B$.}{$C>B>A$.}
+
+\question[TDM32]{10} Cho hàm số $y=f(x)$ có đồ thị được biểu diễn như hình vẽ. Ta đặt $A=\displaystyle\int_a^b f(x)\,dx$, $B=\displaystyle\int_a^c f(x)\,dx$, $C=\displaystyle\int_a^d f(x)\,dx$. Chiều sắp xếp đúng tương ứng là:
+\sourcefig[.62]{q10}
+\fourchoices{$A>B>C$.}{$C>A>B$.}{$B>A>C$.}{$A<C<B$.}
+
+\question[TDM32]{11} Cho hàm số $y=f(x)$ có đồ thị đạo hàm được biểu diễn như hình vẽ. Hãy sắp xếp theo chiều tăng dần các giá trị $f(a),f(b),f(c)$?
+\sourcefig[.65]{q11}
+\twochoices{$f(c)<f(a)<f(b)$.}{$f(c)<f(b)<f(a)$.}{$f(a)<f(c)<f(b)$.}{$f(b)<f(c)<f(a)$.}
+
+\question[TDM32]{12} Cho hàm số $y=f(x)$ có đồ thị đạo hàm được biểu diễn như hình vẽ. Hãy sắp xếp theo chiều tăng dần các giá trị $f(a),f(b),f(c)$?
+\sourcefig[.65]{q12}
+\twochoices{$f(c)<f(b)<f(a)$.}{$f(b)<f(c)<f(a)$.}{$f(c)<f(a)<f(b)$.}{$f(b)<f(a)<f(c)$.}
+
+\parttwo{13}{16}
+\question[TDM32]{13} Cho hàm số $y=f(x)$ có đồ thị như hình vẽ bên dưới. Xét các diện tích hình phẳng $S_1,S_2,S_3$ được kí hiệu như hình vẽ. Hỏi trong các mệnh đề dưới đây, mệnh đề nào đúng, mệnh đề nào sai?
+\sourcefig[.70]{q13}
+\tfbox{$S_3>S_1>S_2$.}
+{$S_1=\displaystyle\int_a^b f(x)\,dx,\quad S_2=\displaystyle\int_b^c f(x)\,dx,\quad S_3=\displaystyle\int_c^d f(x)\,dx$.}
+{$\displaystyle\int_a^c f(x)\,dx=S_1+S_2,\quad \int_a^d f(x)\,dx=S_1+S_2+S_3$.}
+{$\displaystyle\int_a^b f(x)\,dx<\int_a^c f(x)\,dx<\int_a^d f(x)\,dx$.}
+
+\question[TDM32]{14} Cho hàm đa thức bậc năm $y=f(x)$ có đồ thị đạo hàm $y=f'(x)$ và các diện tích hình phẳng $S_3>S_1>S_2$ được cho như hình vẽ. Hỏi mệnh đề nào sau đây là đúng hay sai?
+\sourcefig[.68]{q14}
+\tfbox{$S_1=f(b)-f(a)$.}
+{$S_2=f(c)-f(b),\quad S_3=f(d)-f(c)$.}
+{$f(a)<f(b),\quad f(c)<f(b),\quad f(c)<f(d)$.}
+{$f(a)<f(c)<f(b)<f(d)$.}
+
+\question[TDM32]{15} Cho parabol $(P): y=f(x)=ax^2+bx+c$ như hình vẽ. Xét hình chữ nhật $ABCD$ có cạnh $AD$ nằm ngang, hai đỉnh $A$ và $D$ nằm trên $(P)$, đỉnh $I$ của $P$ là trung điểm của cạnh $BC$. Biết rằng $AB=q=10$, $BC=p=12$. Hỏi trong các mệnh đề dưới đây, mệnh đề nào đúng, mệnh đề nào sai?
+\sourcefig[.48]{q15}
+\tfbox{Diện tích hình chữ nhật $ABCD$ là $S_{ABCD}=pq=120$.}
+{Phương trình đường thẳng $AD$ là: $y=-\dfrac{b^2-4ac}{4a}+q$.}
+{Hoành độ của $A$ và $D$ là $x_A=-\dfrac b{2a}-\sqrt{\dfrac qa}$, $x_D=-\dfrac b{2a}+\sqrt{\dfrac qa}$.}
+{Diện tích $S$ phần hình phẳng tô màu vàng là $S=\dfrac23pq=\dfrac23S_{ABCD}=\dfrac23\cdot120=80$.}
+
+\question[TDM32]{16} Cô Yến có một mảnh vườn hình chữ nhật có các kích thước như hình vẽ. Cô Yến dự định sẽ trồng một loại hoa đặc biệt vào phần được gạch chéo giới hạn bởi một parabol $(P)$ có một chiều kích thước bằng $x$ thay đổi được. Biết chi phí trồng hoa là $400000$ đồng tính cho một mét vuông. Hỏi trong các mệnh đề dưới đây, mệnh đề nào đúng, mệnh đề nào sai?
+\sourcefig[.31]{q16}
+\tfbox{Diện tích của mảnh vườn là $150\,\mathrm{m}^2$.}
+{Nếu $x=3\,\mathrm{m}$ thì diện tích phần trồng hoa sẽ là $20\,\mathrm{m}^2$.}
+{Diện tích trồng hoa lớn nhất là $A$ và $D$ là $100\,\mathrm{m}^2$.}
+{Số tiền dự định trồng hoa là $6$ triệu đồng thì $x=2{,}25\,\mathrm m$.}
+
+\partthree{17}{22}
+\question[TDM32]{17} Cho hình phẳng $(H)$ giới hạn bởi ba đường $y=\ln x$, $y=1$, $y=-\dfrac{x}{e^2}+3$. Hãy tính diện tích hình phẳng $(H)$ (làm tròn kết quả đến hàng phần trăm)?
+\shortanswer
+
+\question[TDM32]{18} Cho phần diện tích gạch chéo được giới hạn bởi parabol $(P):y=x^2$ và đường tròn $(C)$ như hình vẽ. Hãy tính diện tích phần gạch chéo (làm tròn kết quả đến hàng phần mười)?
+\sourcefig[.50]{q18}
+\shortanswer
+
+\question[TDM32]{19} Cho hàm bậc bốn $y=f(x)$ có đồ thị $(C)$, có đồ thị đạo hàm $y=f'(x)$ được cho như hình vẽ bên dưới. Biết $(C)$ có đúng một tiếp tuyến song song với trục hoành $Ox$. Gọi $S_1$ và $S_2$ là hai phần diện tích được kí hiệu như trên hình vẽ, có $S_1+S_2=36$. Hãy tính $S_1$?
+\sourcefig[.61]{q19}
+\shortanswer
+
+\question[TDM32]{20} Một người định đổ bê tông một đường đi trong một khu vườn hình chữ nhật có kích thước $20\,\mathrm m\times12\,\mathrm m$ như hình vẽ. Biết rằng đường cong $BC$ được cho bởi đồ thị của một hàm số liên tục và đường cong $DA$ nhận được từ đường cong $BC$ bằng cách tịnh tiến theo phương thẳng đứng lên phía trên $2\,\mathrm m$. Biết giá tiền để đổ $1\,\mathrm{m}^2$ bê tông là $1100000$ đồng. Hãy tính số tiền người này cần dùng để đổ bê tông con đường đó theo đơn vị triệu đồng (làm tròn kết quả đến hàng phần trăm)?
+\sourcefig[.59]{q20}
+\shortanswer
+
+\question[TDM32]{21} Cho một cánh cửa có dạng parabol $(P)$ như hình vẽ bên dưới, với chiều cao $3\,\mathrm m$ và chiều rộng $4\,\mathrm m$. Người ta tiến hành dùng một miếng dán hình chữ nhật (phần gạch chéo) có diện tích bằng $4\,\mathrm{m}^2$ để dán vào cửa. Hãy tính diện tích phần còn lại (chưa được dán) của cánh cửa theo đơn vị mét vuông (làm tròn kết quả đến hàng đơn vị)?
+\sourcefig[.46]{q21}
+\shortanswer
+
+\question[TDM32]{22} Cho phần hình phẳng $(H)$ là phần gạch chéo, được giới hạn bởi parabol $(P)$ và đường tròn $(C)$ như hình vẽ. Hãy tính diện tích của $(H)$ (làm tròn kết quả đến hàng phần mười)?
+\sourcefig[.52]{q22}
+\shortanswer
+\finishExam
+% Nguon: DE TDMXX17_DTL_UNG DUNG TRONG DIEN TICH HINH PHANG_2K7_PB12.pdf (7 trang).
+\end{document}
